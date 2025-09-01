@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { MenuModule } from './menu/menu.module';
 import { MenuItem } from './menu/menu_item.entity';
+import { TableModule } from './table/table.module';
 
 @Module({
   imports: [
@@ -16,9 +17,8 @@ import { MenuItem } from './menu/menu_item.entity';
       database: 'qr_order_db',
       autoLoadEntities: true,
       synchronize: true,
-    }),
-    TypeOrmModule.forFeature([MenuItem]),
-    MenuModule
+    }), 
+    MenuModule, TableModule
   ],
 })
 export class AppModule {}
